@@ -1,6 +1,10 @@
 # Sensor Fusion & NARX-based SAC for Autonomous Driving in CARLA
 
-PyTorch and Stable-Baselines3 implementation of the control framework from **"Enhancing Autonomous Vehicle Control through Sensor Fusion, NARX-based Reinforcement Learning with Soft Actor-Critic (SAC) in CARLA Simulator"** (Abdollahian et al.).
+[![RoboCup 2024](https://img.shields.io/badge/RoboCup%20Symposium-2024%20(Springer%20LNCS)-00629B.svg)](https://doi.org/10.1007/978-3-031-85859-8_19)
+[![DOI](https://img.shields.io/badge/DOI-10.1007%2F978--3--031--85859--8__19-blue.svg)](https://doi.org/10.1007/978-3-031-85859-8_19)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+
+PyTorch and Stable-Baselines3 implementation of the control framework from **"Enhancing Autonomous Vehicle Control through Sensor Fusion, NARX-based Reinforcement Learning with Soft Actor-Critic (SAC) in CARLA Simulator"** (*RoboCup Symposium 2024*, Netherlands, Springer LNCS).
 
 ## Architecture Overview
 
@@ -20,6 +24,8 @@ NARX Exogenous Inputs: desired_pos (x_d, y_d) [2] + prev_action (a_{t-1}) [2] â”
 - **Reward Function**:
   $$R_t = \sum_t |v_t \cos(\phi_t)| - |v_t \sin(\phi_t)| - |v_t||d_t|$$
   with $+100$ upon reaching the destination and $-200$ on collisions or lane-boundary crossings.
+
+![SAC-NARX Sensor Fusion Architecture](assets/sac_narx_architecture.jpg)
 
 ## Repository Structure
 
@@ -49,6 +55,8 @@ NARX Exogenous Inputs: desired_pos (x_d, y_d) [2] + prev_action (a_{t-1}) [2] â”
 | DDPG Fusion-based | 0.119 | 0.080 | 0.158 | 0.012 |
 | DDPG Sensor-based | 0.678 | 0.318 | 1.055 | 0.135 |
 | DDPG Image-based | 0.752 | 0.240 | 1.379 | 0.173 |
+
+![Training Return Curves](assets/training_return_curves.jpg)
 
 ## Setup & Usage
 
@@ -83,9 +91,12 @@ python evaluate.py --model checkpoints/sac_narx_fusion/sac_narx_fusion_step_100.
 
 ## Citation
 ```bibtex
-@inproceedings{abdollahian2024enhancing,
-  title={Enhancing Autonomous Vehicle Control through Sensor Fusion, NARX-based Reinforcement Learning with Soft Actor-Critic (SAC) in CARLA Simulator},
-  author={Abdollahian, Seyed Ali and Fazel, Sina and Rezaei Hadadi, Mohadeseh and Jalal Aghdasian, Amin and Sadeghnejad, Soroush},
-  year={2024}
+@inproceedings{abdollahian2025enhancing,
+  title     = {Enhancing Autonomous Vehicle Control through Sensor Fusion, NARX-based Reinforcement Learning with Soft Actor-Critic (SAC) in CARLA Simulator},
+  author    = {Abdollahian, Seyed Ali and Fazel, Sina and Rezaei Hadadi, Mohadeseh and Jalal Aghdasian, Amin and Sadeghnejad, Soroush},
+  booktitle = {RoboCup 2024: Robot World Cup XXVII},
+  publisher = {Springer},
+  year      = {2025},
+  doi       = {10.1007/978-3-031-85859-8_19}
 }
 ```
